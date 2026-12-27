@@ -1,0 +1,171 @@
+export const PROJECTS = [
+  {
+    id: "qasir",
+    name: { ar: "قصير", en: "qasir" },
+    kind: { ar: "مختصر روابط مع إحصائيات", en: "Link shortener with analytics" },
+    shot: "screenshots/qasir.png",
+    live: "https://qasir.mohaedgom3a09p.workers.dev",
+    repo: "https://github.com/mohaedgom3a09p-art/qasir",
+    stack: ["Cloudflare Workers", "KV", "Flask", "SQLite"],
+    body: {
+      ar: "بيختصر أي لينك، وبيعدّ الكليكات ويقولك كل كليك جاي منين: الـ referrer والجهاز والمتصفح. مبني على Cloudflare Workers وKV، وفيه نسخة Flask للاستخدام المحلي.",
+      en: "Shortens links and counts every click, then tells you where each one came from: referrer, device and browser. Runs on Cloudflare Workers with KV storage, with a matching Flask build for local use.",
+    },
+    proof: {
+      ar: "بيوريك إني أقدر أطلع منتج كامل بسيرفر وقاعدة بيانات وإحصائيات، مش صفحة ثابتة. 68 اختبار في نسخة بايثون و33 في نسخة الـ Worker، وحطيت حدود الخطة المجانية في الـ README بدل ما أخبيها.",
+      en: "A complete product with a backend, storage and analytics, not a static page. 68 Python tests and 33 for the Worker build, and the free-tier limits are written down in the README rather than discovered later.",
+    },
+  },
+  {
+    id: "baheth",
+    name: { ar: "باحث", en: "baheth" },
+    kind: { ar: "بحث عربي في المحاضرات", en: "Arabic search over lecture material" },
+    shot: "screenshots/baheth.png",
+    live: "https://mohaedgom3a09p-art.github.io/baheth/",
+    repo: "https://github.com/mohaedgom3a09p-art/baheth",
+    stack: ["JavaScript", "pdf.js", "Tesseract", "IndexedDB"],
+    body: {
+      ar: "بتحط فيه PDF محاضرة أو صورة سبورة، وتدوّر بالعربي. بيقولك الملف والصفحة وكام مرة، ويعلّم على الكلمة في مكانها.",
+      en: "Drop in a lecture PDF or a photo of the board and search it in Arabic. It reports the file, the page and the count, and highlights the word exactly where it sits.",
+    },
+    proof: {
+      ar: "المشكلة الحقيقية إن الكلمة العربية بتتكتب بخمس طرق. بيوحّدها كلها قبل البحث، والأهم إنه بيحتفظ بخريطة من كل حرف بعد التوحيد لمكانه الأصلي، عشان يعلّم على الكلمة بدقة. 49 اختبار.",
+      en: "Arabic has five common spellings of the same word. It normalises all of them before indexing, and keeps a map from every normalised character back to its original position, which is what makes precise highlighting possible. 49 tests.",
+    },
+  },
+  {
+    id: "khazna",
+    name: { ar: "خزنة", en: "khazna" },
+    kind: { ar: "تشفير ملفات في المتصفح", en: "File encryption in the browser" },
+    shot: "screenshots/khazna.png",
+    live: "https://mohaedgom3a09p-art.github.io/khazna/",
+    repo: "https://github.com/mohaedgom3a09p-art/khazna",
+    stack: ["WebCrypto", "AES-256-GCM", "PBKDF2"],
+    body: {
+      ar: "بتقفل أي ملف بباسورد، والمفتاح والباسورد ما بيطلعوش من التاب. الملف بيرجع بصيغة موثقة فيها كل حاجة محتاجة تفتحها بعد سنين.",
+      en: "Encrypt any file with a password. Nothing leaves the tab, and you get back a self-describing container that can be opened years later on any machine.",
+    },
+    proof: {
+      ar: "المفتاح مش الباسورد: PBKDF2-SHA256 بـ600 ألف دورة وملح عشوائي لكل ملف. وكل جزء مشفّر مربوط برأس الملف وبرقمه، فلو حد بدّل جزئين أو قطع الملف بيرفض يفتحه. الصيغة موثقة بالبايت في الـ README.",
+      en: "The password is never the key: PBKDF2-SHA256 at 600,000 iterations with a fresh salt per file. Each chunk is bound to the header and its own index, so reordering or truncating a file makes decryption fail. The container format is documented down to the byte.",
+    },
+  },
+  {
+    id: "muqarin",
+    name: { ar: "مقارن", en: "muqarin" },
+    kind: { ar: "كاشف تشابه للنصوص والكود", en: "Similarity checker for essays and code" },
+    shot: "screenshots/muqarin.png",
+    live: "https://mohaedgom3a09p-art.github.io/muqarin/",
+    repo: "https://github.com/mohaedgom3a09p-art/muqarin",
+    stack: ["JavaScript", "Winnowing", "Python", "Flask"],
+    body: {
+      ar: "بتحط تسليمات الطلبة، ويقولك مين قريب من مين ونسبة كام، ويوريك المقاطع المشتركة. بيشتغل على النص العربي والكود.",
+      en: "Give it a stack of student submissions and it ranks which ones overlap, by how much, and shows the passages they share. Works on Arabic text and on source code.",
+    },
+    proof: {
+      ar: "بيوحّد الحروف العربية قبل المقارنة، وبيشيل الكومنتات ويوحّد أسماء المتغيرات في الكود، فنسخ الكود بتغيير الأسماء لسه بيتكشف. النسخة اللي في المتصفح والنسخة اللي ببايثون بيطلعوا نفس الأرقام بالظبط.",
+      en: "Folds Arabic spelling variants before comparing, strips comments and canonicalises identifiers in code so a renamed copy still matches, and scores by containment so a copied passage inside a longer essay is not hidden. The browser build and the Python build produce identical numbers.",
+    },
+  },
+  {
+    id: "jadwal",
+    name: { ar: "جدول", en: "jadwal" },
+    kind: { ar: "مولّد جدول المحاضرات", en: "Timetable generator" },
+    shot: "screenshots/jadwal.png",
+    live: "https://mohaedgom3a09p-art.github.io/jadwal/",
+    repo: "https://github.com/mohaedgom3a09p-art/jadwal",
+    stack: ["JavaScript", "Constraint solving", "Python", "Flask"],
+    body: {
+      ar: "بتديله المواد والقاعات والمواعيد، يطلعلك جدول أسبوع كامل من غير تعارضات، وتقرير بالقاعات اللي ما اتستخدمتش.",
+      en: "Give it the courses, rooms and time slots and it produces a full week with no clashes, plus a report on the rooms that ended up unused.",
+    },
+    proof: {
+      ar: "قيود صارمة: قاعة واحدة ما فيهاش مادتين، ومدرس مش في مكانين، والقاعة تكفي الطلبة، والمعمل بيروح معمل. ولو محاضرة ما لقيتش مكان بيحاول يبدّل غيرها، وبعدين يقولك السبب بالظبط.",
+      en: "Hard constraints: one session per room, one per teacher, capacity respected, labs kept for lab courses. When a session will not fit it tries to move another one out of the way first, and only then reports the exact reason it failed.",
+    },
+  },
+  {
+    id: "fahem",
+    name: { ar: "فاهم", en: "fahem" },
+    kind: { ar: "اشرح محاضرة، اسأل، صحّح", en: "Explain a lecture PDF, then test and mark you" },
+    shot: "screenshots/fahem.png",
+    live: "https://mohaedgom3a09p-art.github.io/fahem/",
+    repo: "https://github.com/mohaedgom3a09p-art/fahem",
+    stack: ["pdf.js", "Cloudflare Workers", "Gemini", "JavaScript"],
+    body: {
+      ar: "بترفع PDF محاضرة، بيشرحها بالعربي المصري البسيط، بعدين يجيب أسئلة على نفس المحتوى، تجاوب فيصححلك ويقولك ناقصك إيه.",
+      en: "Upload a lecture PDF. It explains it in plain Egyptian Arabic, generates questions from that same content, then marks your answers and tells you what you missed.",
+    },
+    proof: {
+      ar: "المفتاح مش في الصفحة: السيرفر الصغير على Workers هو اللي بيكلم الموديل، والصفحة ما بتشوفش المفتاح ولا بتكلم جوجل. ولو الموديل مشغول بيبدّل لواحد تاني أوتوماتيك.",
+      en: "The API key never reaches the page: a small Worker calls the model and the browser never talks to Google. When a model is overloaded the Worker moves to the next one, which is the path that served the first live test.",
+    },
+  },
+  {
+    id: "mudhakkira",
+    name: { ar: "مذكرة", en: "mudhakkira" },
+    kind: { ar: "تسجيل المحاضرة وملخصها", en: "Record a lecture, get a summary" },
+    shot: "screenshots/mudhakkira.png",
+    live: "https://mohaedgom3a09p-art.github.io/mudhakkira/",
+    repo: "https://github.com/mohaedgom3a09p-art/mudhakkira",
+    stack: ["Web Speech", "JavaScript", "PWA"],
+    body: {
+      ar: "بتسجل المحاضرة، الكلام بيتحول نص سطر سطر بالوقت، وفي الآخر بيطلعلك ملخص ومصطلحات وأسئلة تراجع بيها.",
+      en: "Record a lecture and the speech becomes a timestamped transcript, then a summary, the key terms and questions to revise with.",
+    },
+    proof: {
+      ar: "كله على الجهاز: تحويل الكلام نص في المتصفح، والتحليل كله محلي بدون أي طلب على النت. الطريقة اللي بيلخص بيها النص مبنية على ترتيب الكلمات المهمة مش على إرسال المحاضرة لموديل.",
+      en: "Everything runs on the device: speech to text in the browser, then local normalisation, term scoring and extractive summarisation. The default path makes no network request at all.",
+    },
+  },
+  {
+    id: "kashkool",
+    name: { ar: "كشكول", en: "kashkool" },
+    kind: { ar: "مكتبة محاضرات أوفلاين", en: "Offline lecture library" },
+    shot: "screenshots/kashkool.png",
+    live: "https://mohaedgom3a09p-art.github.io/kashkool/",
+    repo: "https://github.com/mohaedgom3a09p-art/kashkool",
+    stack: ["PWA", "IndexedDB", "Flask", "Python"],
+    body: {
+      ar: "بتجمع محاضراتك في مادة مادة، وتعلّم اللي خلصته واللي محتاج مراجعة، وتشتغل من غير نت.",
+      en: "Collect your lectures course by course, mark what you finished and what needs revision, and keep working with no connection.",
+    },
+    proof: {
+      ar: "شغل أوفلاين من الأول: كل حاجة متخزنة على الجهاز، والصفحة بتشتغل من غير نت. وفيه سيرفر Flask اختياري للمزامنة، و44 اختبار بين بايثون وجافاسكريبت.",
+      en: "Offline first: everything is stored on the device and the page keeps working without a connection. An optional Flask sync server ships alongside it, with 44 tests across Python and JavaScript.",
+    },
+  },
+];
+
+export const COPY = {
+  ar: {
+    name: "حسن الطحان",
+    role: "طالب تكنولوجيا معلومات · ببني أدوات ويب بالعربي",
+    intro:
+      "ببني أدوات ويب صغيرة كاملة: كل واحدة بتحل مشكلة حقيقية واجهتها وأنا بذاكر أو بذاكر لغيري، وكلها شغالة على النت ومفتوحة المصدر. التركيز على العربي والأشياء اللي بتشتغل من غير نت.",
+    projectsTitle: "المشاريع",
+    projectsNote: "كل لينك هنا شغال دلوقتي. دوس على أي واحد وجرّبه من الموبايل.",
+    live: "افتح الموقع",
+    repo: "الكود",
+    proofTitle: "إيه اللي بيثبته",
+    stackTitle: "التقنيات",
+    contactTitle: "تواصل",
+    contactBody: "أي حاجة: من خلال GitHub.",
+    footer: "كل المشاريع مفتوحة المصدر على GitHub.",
+  },
+  en: {
+    name: "Hassan El-Tahan",
+    role: "IT undergraduate · I build web tools for Arabic speakers",
+    intro:
+      "I build small, complete web tools. Each one solves a problem I actually hit while studying, and each one is live and open source. The focus is Arabic-first software and things that keep working without a connection.",
+    projectsTitle: "Projects",
+    projectsNote: "Every link here works right now. Open one and try it on your phone.",
+    live: "Open the app",
+    repo: "Source",
+    proofTitle: "What it shows",
+    stackTitle: "Built with",
+    contactTitle: "Contact",
+    contactBody: "The best way to reach me is through GitHub.",
+    footer: "All projects are open source on GitHub.",
+  },
+};
