@@ -144,14 +144,23 @@ export const COPY = {
     intro:
       "ببني أدوات ويب صغيرة كاملة: كل واحدة بتحل مشكلة حقيقية واجهتها وأنا بذاكر أو بذاكر لغيري، وكلها شغالة على النت ومفتوحة المصدر. التركيز على العربي والأشياء اللي بتشتغل من غير نت.",
     projectsTitle: "المشاريع",
-    projectsNote: "كل لينك هنا شغال دلوقتي. دوس على أي واحد وجرّبه من الموبايل.",
+    projectsNote: "ثمانية مشاريع، كلها شغالة دلوقتي. دوس على أي واحد تشوف صورته ولينكه.",
     live: "افتح الموقع",
     repo: "الكود",
     proofTitle: "إيه اللي بيثبته",
     stackTitle: "التقنيات",
     contactTitle: "تواصل",
-    contactBody: "أي حاجة: من خلال GitHub.",
+    contactNote: "أسرع طريقة للوصول ليّا هي جيتهاب.",
+    contactPending: "مكان فاضي",
+    contactPendingNote: "هيتضاف قريب",
     footer: "كل المشاريع مفتوحة المصدر على GitHub.",
+    facts: [
+      ["08", "مشاريع شغالة"],
+      ["02", "سيرفر شغال على كلاودفلير"],
+      ["375", "اختبار آلي"],
+    ],
+    expand: "افتح التفاصيل",
+    close: "اقفل",
   },
   en: {
     name: "Hassan El-Tahan",
@@ -159,13 +168,28 @@ export const COPY = {
     intro:
       "I build small, complete web tools. Each one solves a problem I actually hit while studying, and each one is live and open source. The focus is Arabic-first software and things that keep working without a connection.",
     projectsTitle: "Projects",
-    projectsNote: "Every link here works right now. Open one and try it on your phone.",
+    projectsNote: "Eight projects, all live right now. Open one to see it and try it.",
     live: "Open the app",
     repo: "Source",
     proofTitle: "What it shows",
     stackTitle: "Built with",
     contactTitle: "Contact",
-    contactBody: "The best way to reach me is through GitHub.",
+    contactNote: "The fastest way to reach me is GitHub.",
+    contactPending: "Reserved",
+    contactPendingNote: "link coming",
     footer: "All projects are open source on GitHub.",
+    facts: [
+      ["08", "live projects"],
+      ["02", "deployed backends"],
+      ["375", "automated tests"],
+    ],
+    expand: "Details",
+    close: "Close",
   },
 };
+
+export const CONTACT = [
+  { id: "github", label: "GitHub", href: "https://github.com/mohaedgom3a09p-art", value: "mohaedgom3a09p-art" },
+  { id: "linkedin", label: "LinkedIn", href: null, value: null },
+  { id: "email", label: "Email", href: null, value: null },
+];

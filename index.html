@@ -3,68 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#f3efe6">
 <meta name="description" content="حسن الطحان: أدوات ويب بالعربي، كلها شغالة ومفتوحة المصدر">
 <title>حسن الطحان · Hassan El-Tahan</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+
 <header class="top">
-  <div class="wrap top-inner">
-    <a class="mark" href="#top" aria-label="Hassan El-Tahan">
-      <span class="mark-dot"></span>
-      <span class="mark-text" id="markText">حسن</span>
+  <div class="shell top-inner">
+    <a class="sig" href="#top" aria-label="Hassan El-Tahan">
+      <span class="sig-mark" aria-hidden="true"></span>
+      <span id="markText">حسن الطحان</span>
     </a>
-    <nav class="nav">
-      <a href="#projects" data-nav="projects">المشاريع</a>
-      <a href="#contact" data-nav="contact">تواصل</a>
+    <div class="top-right">
+      <a class="top-link" href="#projects" data-nav="projects"></a>
+      <a class="top-link" href="#contact" data-nav="contact"></a>
       <div class="lang" role="group" aria-label="Language">
-        <button class="lang-btn active" data-lang="ar">ع</button>
+        <button class="lang-btn" data-lang="ar">ع</button>
         <button class="lang-btn" data-lang="en">EN</button>
       </div>
-    </nav>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow" id="role"></p>
-      <h1 id="name"></h1>
-      <p class="intro" id="intro"></p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#projects" id="ctaProjects"></a>
-        <a class="btn ghost" href="https://github.com/mohaedgom3a09p-art" target="_blank" rel="noopener">GitHub</a>
+    <div class="shell">
+      <p class="kicker" id="role"></p>
+      <h1 class="display">
+        <span id="nameLine"></span>
+      </h1>
+      <div class="hero-grid">
+        <p class="lede" id="intro"></p>
+        <dl class="facts" id="facts"></dl>
       </div>
     </div>
   </section>
 
-  <section class="projects" id="projects">
-    <div class="wrap">
-      <div class="section-head">
+  <section class="index" id="projects">
+    <div class="shell">
+      <div class="section-bar">
         <h2 id="projectsTitle"></h2>
         <p id="projectsNote"></p>
       </div>
-      <div id="grid" class="grid"></div>
+      <div class="index-grid">
+        <div class="list" id="list"></div>
+        <aside class="preview" id="preview" aria-live="polite"></aside>
+      </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 id="contactTitle"></h2>
-      <p id="contactBody"></p>
-      <a class="btn primary" href="https://github.com/mohaedgom3a09p-art" target="_blank" rel="noopener">github.com/mohaedgom3a09p-art</a>
+    <div class="shell">
+      <div class="section-bar">
+        <h2 id="contactTitle"></h2>
+        <p id="contactNote"></p>
+      </div>
+      <ul class="contact-list" id="contactList"></ul>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="foot">
+  <div class="shell foot-inner">
     <p id="footerText"></p>
+    <p class="foot-meta" id="footerMeta"></p>
   </div>
 </footer>
 
